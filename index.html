@@ -275,7 +275,9 @@
     $("price").textContent = money(r.price);
 
     $("checks").innerHTML = r.checks.map(function(c){
-      return '<tr class="' + (c.ok ? "ok" : "bad") + '"><td>' + c.name + '</td><td>' + (c.ok ? "OK" : c.msg) + '</td></tr>';
+      var cls = c.ok ? (c.warn ? "warn" : "ok") : "bad";
+      var txt = c.ok ? (c.warn ? c.msg : "OK") : c.msg;
+      return '<tr class="' + cls + '"><td>' + c.name + '</td><td>' + txt + '</td></tr>';
     }).join("") + '<tr><td>Поддержка моделей</td><td>' + r.vendorOk + '</td></tr>';
 
     var bad = r.checks.filter(function(c){ return !c.ok; }).length;
